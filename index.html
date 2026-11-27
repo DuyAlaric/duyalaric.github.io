@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duy Alaric Store — Kho Phần Mềm Tiện Ích Offline</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --dark: #0f172a;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.6; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--primary); text-decoration: none; letter-spacing: -0.5px; }
+    .brand span { color: var(--dark); font-weight: 600; }
+    .nav-links { display: flex; gap: 16px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+    .nav-links a:hover { color: var(--primary); }
+    .btn-zalo { background: var(--primary); color: #fff !important; padding: 9px 16px; border-radius: 8px; }
+    .btn-zalo:hover { background: var(--primary-dark); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 60px 0 40px; }
+    .badge { display: inline-block; background: #dbeafe; color: var(--primary-dark); padding: 5px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 14px; }
+    .hero h1 { font-size: 38px; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 650px; margin: 0 auto; }
+
+    /* Filter Bar */
+    .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 32px 0 28px; }
+    .filter-btn { background: var(--card); border: 1px solid var(--border); padding: 8px 18px; border-radius: 99px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--muted); transition: 0.2s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Product Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; padding-bottom: 64px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; transition: 0.2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); border-color: #cbd5e1; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .icon-box { width: 52px; height: 52px; border-radius: 12px; background: #eff6ff; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+    .tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+    .tag-ready { background: #dcfce7; color: #15803d; }
+    .tag-soon { background: #f1f5f9; color: #64748b; }
+    .card h3 { font-size: 19px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); flex: 1; margin-bottom: 18px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 16px; }
+    .price { font-size: 18px; font-weight: 800; color: var(--primary); }
+    .price small { font-size: 12px; font-weight: 500; color: var(--muted); display: block; }
+    .btn-detail { background: var(--dark); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-detail:hover { background: var(--primary); }
+    .btn-disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+
+    /* Modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--card); border-radius: 18px; max-width: 560px; width: 100%; padding: 28px; position: relative; max-height: 90vh; overflow-y: auto; }
+    .modal-close { position: absolute; top: 18px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+    .modal h2 { font-size: 24px; margin-bottom: 8px; }
+    .modal-desc { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .modal-features { list-style: none; margin-bottom: 22px; background: var(--bg); padding: 16px; border-radius: 12px; }
+    .modal-features li { margin-bottom: 8px; font-size: 14px; }
+    .modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .modal-actions a { flex: 1; text-align: center; padding: 12px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 14px; }
+    .btn-dl { background: var(--primary); color: #fff; }
+    .btn-buy { background: var(--success); color: #fff; }
+
+    footer { text-align: center; padding: 32px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; background: var(--card); }
+    @media (max-width: 640px) { .hero h1 { font-size: 28px; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">DUY ALARIC <span>STORE</span></a>
+      <div class="nav-links">
+        <a href="#san-pham">Sản phẩm</a>
+        <!-- THAY SỐ ZALO CỦA BẠN -->
+        <a href="https://zalo.me/09xxxxxxxx" target="_blank" class="btn-zalo">Hỗ trợ Zalo</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <span class="badge">Phần mềm Windows chạy Offline 100% • Mua 1 lần dùng trọn đời</span>
+    <h1>Kho Tiện Ích Phần Mềm Duy Alaric</h1>
+    <p>Các công cụ gọn nhẹ, thực chiến dành cho dân văn phòng, chủ shop và kinh doanh. Tải về dùng thử miễn phí trước khi quyết định nâng cấp.</p>
+  </section>
+
+  <main class="container" id="san-pham">
+    <div class="filters" id="filterBar"></div>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <!-- Modal Chi Tiết Sản Phẩm -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal(true)">&times;</button>
+      <h2 id="mTitle"></h2>
+      <p class="modal-desc" id="mDesc"></p>
+      <ul class="modal-features" id="mFeatures"></ul>
+      <div class="modal-actions">
+        <a id="mDownload" href="#" target="_blank" class="btn-dl">⬇ Tải Bản Dùng Thử</a>
+        <a id="mBuy" href="#" target="_blank" class="btn-buy">💬 Mua Key Pro qua Zalo</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p><b>Duy Alaric Store</b> — Phát triển bởi Mai Tấn Duy</p>
+      <p style="margin-top:4px;">Liên hệ Zalo: 09xx.xxx.xxx • © 2026 All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // DANH SÁCH SẢN PHẨM — SAU NÀY LÀM APP MỚI CHỈ CẦN THÊM VÀO ĐÂY
+    // =========================================================
+    const ZALO_LINK = "https://zalo.me/09xxxxxxxx"; // Đổi số Zalo của bạn
+
+    const PRODUCTS = [
+      {
+        id: "qr-duy-alaric",
+        name: "QR Duy Alaric v1.0",
+        category: "Kinh doanh & QR",
+        icon: "📱",
+        status: "ready", // "ready" = Đang bán | "soon" = Sắp ra mắt
+        price: "99.000đ",
+        priceNote: "Trọn đời / 1 máy",
+        shortDesc: "Tạo mã QR tĩnh vĩnh viễn chèn logo, tạo VietQR chuyển khoản 24/7 và xuất hàng loạt từ Excel dàn trang A4 in tem.",
+        features: [
+          "✔ Tạo mã QR tĩnh vĩnh viễn, chèn Logo thương hiệu & đổi màu sắc",
+          "✔ Tạo mã VietQR chuẩn NAPAS chạy offline 100% cho mọi ngân hàng",
+          "✔ Nạp file Excel tạo hàng trăm mã QR & tự dàn trang PDF A4 (12 tem/trang)",
+          "✔ Bản dùng thử miễn phí tạo lẻ không giới hạn"
+        ],
+        downloadUrl: "LINK_TAI_FILE_QR_DUY_ALARIC" // Dán link GitHub Releases vào đây
+      },
+      {
+        id: "pdf-offline",
+        name: "PDF Offline Pro",
+        category: "Văn phòng",
+        icon: "📄",
+        status: "soon",
+        price: "Đang phát triển",
+        priceNote: "Sắp ra mắt",
+        shortDesc: "Gộp, tách, nén dung lượng PDF và đóng dấu hàng loạt hoàn toàn offline, bảo mật tài liệu nội bộ.",
+        features: [],
+        downloadUrl: "#"
+      },
+      {
+        id: "video-compress",
+        name: "Nén Video Siêu Tốc",
+        category: "Tiện ích Windows",
+        icon: "🎬",
+        status: "soon",
+        price: "Đang phát triển",
+        priceNote: "Sắp ra mắt",
+        shortDesc: "Nén video nặng xuống đúng mức dưới 25MB/100MB để gửi nhanh qua Zalo và Email mà vẫn giữ độ nét.",
+        features: [],
+        downloadUrl: "#"
+      }
+    ];
+
+    // =========================================================
+    // LOGIC HIỂN THỊ & LỌC SẢN PHẨM (KHÔNG CẦN SỬA)
+    // =========================================================
+    const categories = ["Tất cả", ...new Set(PRODUCTS.map(p => p.category))];
+    let currentCat = "Tất cả";
+
+    function renderFilters() {
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === currentCat ? 'active' : ''}" onclick="setFilter('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function setFilter(cat) {
+      currentCat = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const list = currentCat === "Tất cả" ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCat);
+
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div class="card-top">
+            <div class="icon-box">${p.icon}</div>
+            <span class="tag ${p.status === 'ready' ? 'tag-ready' : 'tag-soon'}">
+              ${p.status === 'ready' ? '● Đang bán' : 'Sắp ra mắt'}
+            </span>
+          </div>
+          <h3>${p.name}</h3>
+          <p>${p.shortDesc}</p>
+          <div class="card-footer">
+            <div class="price">${p.price}<small>${p.priceNote}</small></div>
+            ${p.status === 'ready'
+              ? `<button class="btn-detail" onclick="openModal('${p.id}')">Xem & Tải về</button>`
+              : `<button class="btn-detail btn-disabled" disabled>Sắp có</button>`
+            }
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("mTitle").innerText = `${p.icon} ${p.name} (${p.price})`;
+      document.getElementById("mDesc").innerText = p.shortDesc;
+      document.getElementById("mFeatures").innerHTML = p.features.map(f => `<li>${f}</li>`).join("");
+      document.getElementById("mDownload").href = p.downloadUrl;
+      document.getElementById("mBuy").href = ZALO_LINK;
+      document.getElementById("modalOverlay").classList.add("open");
+    }
+
+    function closeModal(e) {
+      if (e === true || e.target.id === "modalOverlay") {
+        document.getElementById("modalOverlay").classList.remove("open");
+      }
+    }
+
+    renderFilters();
+    renderProducts();
+  </script>
+</body>
+</html>
