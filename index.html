@@ -4,96 +4,362 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Duy Alaric Store — Kho Phần Mềm Tiện Ích Offline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --dark: #0f172a;
-      --muted: #64748b;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
+      --bg: #050814;
+      --surface: rgba(17, 24, 39, 0.65);
+      --surface-hover: rgba(30, 41, 59, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --primary: #3b82f6;
+      --purple: #8b5cf6;
       --success: #10b981;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--dark); line-height: 1.6; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-    /* Header */
-    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-    .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; }
-    .brand { font-size: 20px; font-weight: 800; color: var(--primary); text-decoration: none; letter-spacing: -0.5px; }
-    .brand span { color: var(--dark); font-weight: 600; }
-    .nav-links { display: flex; gap: 16px; align-items: center; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
-    .nav-links a:hover { color: var(--primary); }
-    .btn-zalo { background: var(--primary); color: #fff !important; padding: 9px 16px; border-radius: 8px; }
-    .btn-zalo:hover { background: var(--primary-dark); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-    /* Hero */
-    .hero { text-align: center; padding: 60px 0 40px; }
-    .badge { display: inline-block; background: #dbeafe; color: var(--primary-dark); padding: 5px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 14px; }
-    .hero h1 { font-size: 38px; font-weight: 800; margin-bottom: 12px; }
-    .hero p { font-size: 17px; color: var(--muted); max-width: 650px; margin: 0 auto; }
+    /* Quầng sáng nền công nghệ (Ambient Glow) */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.12), transparent 45%);
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar kính mờ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(5, 8, 20, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      box-shadow: 0 0 14px var(--accent);
+    }
+    .brand span {
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .btn-zalo {
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: #fff !important;
+      padding: 10px 18px;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(59, 130, 246, 0.35);
+    }
+    .btn-zalo:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(139, 92, 246, 0.5); }
+
+    /* Hero Section */
+    .hero { text-align: center; padding: 84px 0 46px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      padding: 6px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 36px;
+    }
+
+    /* Thanh thông số uy tín */
+    .stats-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 14px 30px;
+      border-radius: 16px;
+    }
+    .stat-item { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #e2e8f0; }
+    .stat-item span { color: var(--accent); font-size: 16px; }
 
     /* Filter Bar */
-    .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 32px 0 28px; }
-    .filter-btn { background: var(--card); border: 1px solid var(--border); padding: 8px 18px; border-radius: 99px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--muted); transition: 0.2s; }
-    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 48px 0 32px; }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 9px 20px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--muted);
+      transition: 0.25s;
+    }
+    .filter-btn:hover { color: #fff; border-color: rgba(255,255,255,0.22); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+    }
 
     /* Product Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; padding-bottom: 64px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; transition: 0.2s; }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); border-color: #cbd5e1; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .icon-box { width: 52px; height: 52px; border-radius: 12px; background: #eff6ff; display: flex; align-items: center; justify-content: center; font-size: 26px; }
-    .tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
-    .tag-ready { background: #dcfce7; color: #15803d; }
-    .tag-soon { background: #f1f5f9; color: #64748b; }
-    .card h3 { font-size: 19px; margin-bottom: 6px; }
-    .card p { font-size: 14px; color: var(--muted); flex: 1; margin-bottom: 18px; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 16px; }
-    .price { font-size: 18px; font-weight: 800; color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px; padding-bottom: 80px; }
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      background: var(--surface-hover);
+      border-color: var(--border-glow);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(56, 189, 248, 0.14);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+    .tag-ready { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+    .tag-soon { background: rgba(148, 163, 184, 0.12); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.2); }
+
+    .card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 14px; color: var(--muted); flex: 1; margin-bottom: 22px; }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+    .price { font-size: 20px; font-weight: 800; color: #38bdf8; }
     .price small { font-size: 12px; font-weight: 500; color: var(--muted); display: block; }
-    .btn-detail { background: var(--dark); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
-    .btn-detail:hover { background: var(--primary); }
-    .btn-disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
 
-    /* Modal */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
-    .modal-overlay.open { display: flex; }
-    .modal { background: var(--card); border-radius: 18px; max-width: 560px; width: 100%; padding: 28px; position: relative; max-height: 90vh; overflow-y: auto; }
-    .modal-close { position: absolute; top: 18px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
-    .modal h2 { font-size: 24px; margin-bottom: 8px; }
-    .modal-desc { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
-    .modal-features { list-style: none; margin-bottom: 22px; background: var(--bg); padding: 16px; border-radius: 12px; }
-    .modal-features li { margin-bottom: 8px; font-size: 14px; }
+    .btn-detail {
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+    }
+    .btn-detail:hover { transform: scale(1.04); box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45); }
+    .btn-disabled {
+      background: rgba(255, 255, 255, 0.06);
+      color: #64748b;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .btn-disabled:hover { transform: none; box-shadow: none; }
+
+    /* Modal kính mờ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal {
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      border-radius: 22px;
+      max-width: 560px;
+      width: 100%;
+      padding: 30px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: rgba(255,255,255,0.06);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .modal h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; padding-right: 36px; }
+    .modal-desc { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .modal-features {
+      list-style: none;
+      margin-bottom: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 14px;
+    }
+    .modal-features li { margin-bottom: 10px; font-size: 14px; color: #e2e8f0; }
+    .modal-features li:last-child { margin-bottom: 0; }
     .modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .modal-actions a { flex: 1; text-align: center; padding: 12px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 14px; }
-    .btn-dl { background: var(--primary); color: #fff; }
-    .btn-buy { background: var(--success); color: #fff; }
+    .modal-actions a {
+      flex: 1;
+      text-align: center;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .btn-dl { background: linear-gradient(135deg, var(--primary), var(--purple)); color: #fff; }
+    .btn-buy { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+    .modal-actions a:hover { transform: translateY(-2px); filter: brightness(1.1); }
 
-    footer { text-align: center; padding: 32px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; background: var(--card); }
-    @media (max-width: 640px) { .hero h1 { font-size: 28px; } }
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      background: rgba(5, 8, 20, 0.6);
+    }
+    footer b { color: #fff; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 56px 0 32px; }
+      .stats-bar { gap: 14px; padding: 14px 18px; }
+      .nav-links a:first-child { display: none; }
+    }
   </style>
 </head>
 <body>
+  <div class="bg-glow"></div>
 
   <header>
     <div class="container nav">
-      <a href="#" class="brand">DUY ALARIC <span>STORE</span></a>
+      <a href="#" class="brand">
+        <div class="brand-dot"></div>
+        DUY ALARIC <span>STORE</span>
+      </a>
       <div class="nav-links">
-        <a href="#san-pham">Sản phẩm</a>
-        <!-- THAY SỐ ZALO CỦA BẠN -->
+        <a href="#san-pham">Kho phần mềm</a>
         <a href="https://zalo.me/09xxxxxxxx" target="_blank" class="btn-zalo">Hỗ trợ Zalo</a>
       </div>
     </div>
   </header>
 
   <section class="hero container">
-    <span class="badge">Phần mềm Windows chạy Offline 100% • Mua 1 lần dùng trọn đời</span>
-    <h1>Kho Tiện Ích Phần Mềm Duy Alaric</h1>
-    <p>Các công cụ gọn nhẹ, thực chiến dành cho dân văn phòng, chủ shop và kinh doanh. Tải về dùng thử miễn phí trước khi quyết định nâng cấp.</p>
+    <div class="hero-badge">⚡ Windows Desktop Apps • Bảo mật Offline 100%</div>
+    <h1>Kho Tiện Ích Phần Mềm<br><span class="gradient-text">Nhanh Gọn & Thực Chiến</span></h1>
+    <p>Bộ công cụ tối ưu công việc dành cho chủ shop, kinh doanh và dân văn phòng. Tải về dùng thử miễn phí, mua bản quyền 1 lần dùng trọn đời.</p>
+    <div class="stats-bar">
+      <div class="stat-item"><span>✔</span> Chạy Offline không cần mạng</div>
+      <div class="stat-item"><span>✔</span> Thanh toán 1 lần, không thuê bao</div>
+      <div class="stat-item"><span>✔</span> Hỗ trợ cài đặt trực tiếp qua Zalo</div>
+    </div>
   </section>
 
   <main class="container" id="san-pham">
@@ -101,7 +367,7 @@
     <div class="grid" id="productGrid"></div>
   </main>
 
-  <!-- Modal Chi Tiết Sản Phẩm -->
+  <!-- Modal Chi Tiết -->
   <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
     <div class="modal">
       <button class="modal-close" onclick="closeModal(true)">&times;</button>
@@ -118,33 +384,32 @@
   <footer>
     <div class="container">
       <p><b>Duy Alaric Store</b> — Phát triển bởi Mai Tấn Duy</p>
-      <p style="margin-top:4px;">Liên hệ Zalo: 09xx.xxx.xxx • © 2026 All rights reserved.</p>
+      <p style="margin-top:6px;">Hỗ trợ kỹ thuật Zalo: 0912.141.316 • © 2026 All rights reserved.</p>
     </div>
   </footer>
 
   <script>
     // =========================================================
-    // DANH SÁCH SẢN PHẨM — SAU NÀY LÀM APP MỚI CHỈ CẦN THÊM VÀO ĐÂY
+    // DANH SÁCH SẢN PHẨM — THÊM APP MỚI CHỈ CẦN COPY THÊM 1 KHỐI
     // =========================================================
-    const ZALO_LINK = "https://zalo.me/0912141316";
-
+    const ZALO_LINK = "https://zalo.me/0912141316"; 
     const PRODUCTS = [
       {
         id: "qr-duy-alaric",
         name: "QR Duy Alaric v1.0",
         category: "Kinh doanh & QR",
         icon: "📱",
-        status: "ready", // "ready" = Đang bán | "soon" = Sắp ra mắt
+        status: "ready",
         price: "99.000đ",
         priceNote: "Trọn đời / 1 máy",
         shortDesc: "Tạo mã QR tĩnh vĩnh viễn chèn logo, tạo VietQR chuyển khoản 24/7 và xuất hàng loạt từ Excel dàn trang A4 in tem.",
         features: [
-          "✔ Tạo mã QR tĩnh vĩnh viễn, chèn Logo thương hiệu & đổi màu sắc",
-          "✔ Tạo mã VietQR chuẩn NAPAS chạy offline 100% cho mọi ngân hàng",
-          "✔ Nạp file Excel tạo hàng trăm mã QR & tự dàn trang PDF A4 (12 tem/trang)",
-          "✔ Bản dùng thử miễn phí tạo lẻ không giới hạn"
+          "✨ Tạo mã QR tĩnh vĩnh viễn, chèn Logo thương hiệu & đổi màu sắc",
+          "🏦 Tạo mã VietQR chuẩn NAPAS chạy offline 100% cho mọi ngân hàng",
+          "📊 Nạp file Excel tạo hàng trăm mã QR & tự dàn trang PDF A4 (12 tem/trang)",
+          "🎁 Bản dùng thử miễn phí tạo lẻ không giới hạn"
         ],
-        downloadUrl: "https://github.com/DuyAlaric/duyalaric.github.io/releases/download/v1.0/QR.Duy.Alaric.zip" 
+        downloadUrl: "https://github.com/DuyAlaric/duyalaric.github.io/releases/download/v1.0/QR.Duy.Alaric.zip"
       },
       {
         id: "pdf-offline",
@@ -152,9 +417,9 @@
         category: "Văn phòng",
         icon: "📄",
         status: "soon",
-        price: "Đang phát triển",
-        priceNote: "Sắp ra mắt",
-        shortDesc: "Gộp, tách, nén dung lượng PDF và đóng dấu hàng loạt hoàn toàn offline, bảo mật tài liệu nội bộ.",
+        price: "Sắp ra mắt",
+        priceNote: "Đang hoàn thiện",
+        shortDesc: "Gộp, tách, nén dung lượng PDF và đóng dấu hàng loạt hoàn toàn offline, bảo mật tuyệt đối tài liệu nội bộ.",
         features: [],
         downloadUrl: "#"
       },
@@ -164,23 +429,19 @@
         category: "Tiện ích Windows",
         icon: "🎬",
         status: "soon",
-        price: "Đang phát triển",
-        priceNote: "Sắp ra mắt",
-        shortDesc: "Nén video nặng xuống đúng mức dưới 25MB/100MB để gửi nhanh qua Zalo và Email mà vẫn giữ độ nét.",
+        price: "Sắp ra mắt",
+        priceNote: "Đang hoàn thiện",
+        shortDesc: "Nén video nặng xuống đúng mức dưới 25MB/100MB để gửi nhanh qua Zalo và Email mà vẫn giữ độ sắc nét.",
         features: [],
         downloadUrl: "#"
       }
     ];
 
-    // =========================================================
-    // LOGIC HIỂN THỊ & LỌC SẢN PHẨM (KHÔNG CẦN SỬA)
-    // =========================================================
     const categories = ["Tất cả", ...new Set(PRODUCTS.map(p => p.category))];
     let currentCat = "Tất cả";
 
     function renderFilters() {
-      const bar = document.getElementById("filterBar");
-      bar.innerHTML = categories.map(cat => `
+      document.getElementById("filterBar").innerHTML = categories.map(cat => `
         <button class="filter-btn ${cat === currentCat ? 'active' : ''}" onclick="setFilter('${cat}')">${cat}</button>
       `).join("");
     }
@@ -192,16 +453,15 @@
     }
 
     function renderProducts() {
-      const grid = document.getElementById("productGrid");
       const list = currentCat === "Tất cả" ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCat);
-
-      grid.innerHTML = list.map(p => `
+      document.getElementById("productGrid").innerHTML = list.map(p => `
         <div class="card">
           <div class="card-top">
             <div class="icon-box">${p.icon}</div>
-            <span class="tag ${p.status === 'ready' ? 'tag-ready' : 'tag-soon'}">
-              ${p.status === 'ready' ? '● Đang bán' : 'Sắp ra mắt'}
-            </span>
+            ${p.status === 'ready'
+              ? `<span class="tag tag-ready"><span class="pulse-dot"></span>Đang bán</span>`
+              : `<span class="tag tag-soon">Sắp ra mắt</span>`
+            }
           </div>
           <h3>${p.name}</h3>
           <p>${p.shortDesc}</p>
@@ -219,7 +479,7 @@
     function openModal(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      document.getElementById("mTitle").innerText = `${p.icon} ${p.name} (${p.price})`;
+      document.getElementById("mTitle").innerText = `${p.icon} ${p.name} — ${p.price}`;
       document.getElementById("mDesc").innerText = p.shortDesc;
       document.getElementById("mFeatures").innerHTML = p.features.map(f => `<li>${f}</li>`).join("");
       document.getElementById("mDownload").href = p.downloadUrl;
