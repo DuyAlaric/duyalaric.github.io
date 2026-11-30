@@ -1,0 +1,12 @@
+{
+  "qr": {
+    "version": "1.0.1",
+    "url": "https://github.com/<TEN_TAI_KHOAN>/<TEN_KHO>/releases/download/qr-v1.0.1/QR.Duy.Alaric.exe",
+    "notes": "- Sửa lỗi chọn tên màu tiếng Việt khi tạo mã QR."
+  },
+  "bg": {
+    "version": "1.0.0",
+    "url": "https://github.com/<TEN_TAI_KHOAN>/<TEN_KHO>/releases/download/bg-v1.0/BG.Duy.Alaric.exe",
+    "notes": "- Phiên bản đầu tiên."
+  }
+}
